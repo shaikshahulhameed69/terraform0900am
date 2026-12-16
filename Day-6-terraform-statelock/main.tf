@@ -90,3 +90,12 @@ resource "aws_instance" "dev" {
     Name = "dev-server"
   }
 }
+resource "aws_instance" "test" {
+  ami                    = "ami-0b371e9137cb26847"
+  instance_type          = "t3.micro"
+  subnet_id              = aws_subnet.main.id
+  vpc_security_group_ids = [aws_security_group.main.id]
+  tags = {
+    Name = "test-server"
+  }
+}
